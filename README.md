@@ -14,3 +14,5 @@ java -cp out Main
 Ожидаемый результат — одна строка `Hello, World!` с переводом строки.
 Main вызывает Hello.printHelloWorld(System.out). Класс HelloMessage возвращает текст.
 Для проверки истории веток выполните `git log --graph --oneline --all`.
+
+[Отчёт по практическому занятию № 1 (PDF)](Git-Java.pdf)
