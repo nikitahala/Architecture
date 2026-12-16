@@ -27,7 +27,7 @@ jobs:
       - run: java -jar target/focus.jar --demo Учёба
       - name: Smoke test desktop on virtual display
         run: |
-          xvfb-run -a sh -ec 'java -jar target/focus.jar & pid=$!; sleep 4; xwininfo -root -tree | grep Фокус; kill "$pid"'
+          timeout 70s xvfb-run -a java -cp target/focus.jar checks/DesktopCheck.java
       - run: sh demo.sh
       - uses: actions/upload-artifact@v4
         with:
