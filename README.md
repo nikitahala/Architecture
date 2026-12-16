@@ -30,3 +30,5 @@ java -jar target/focus.jar --report 2026-12-01 2026-12-31
 ```sh
 docker run --rm -v "$HOME/.focus:/root/.focus:ro" focus:local --report 2026-12-01 2026-12-31
 ```
+
+При ответе 429 от Maven Central доступна сборка через публичное зеркало Central в Google Cloud: `mvn -s mirror.xml clean package`. В CI и Docker сначала используется зеркало, затем основной репозиторий.

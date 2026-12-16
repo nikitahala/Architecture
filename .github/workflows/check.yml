@@ -23,7 +23,7 @@ jobs:
           javac -d out KR1/*.java
           java -cp out Main | tee actual
           diff -u <(echo 'Hello, World!') actual
-      - run: mvn -B -ntp clean package
+      - run: mvn -B -ntp -s mirror.xml clean package || mvn -B -ntp clean package
       - run: java -jar target/focus.jar --demo Учёба
       - name: Smoke test desktop on virtual display
         run: |
