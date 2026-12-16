@@ -25,8 +25,10 @@ jobs:
           diff -u <(echo 'Hello, World!') actual
       - run: mvn -B -ntp clean package
       - run: java -jar target/focus.jar --demo Учёба
+      - name: Smoke test desktop on virtual display
+        run: |
+          xvfb-run -a sh -ec 'java -jar target/focus.jar & pid=$!; sleep 4; xwininfo -root -tree | grep Фокус; kill "$pid"'
       - run: sh demo.sh
-        if: hashFiles('demo.sh') != ''
       - uses: actions/upload-artifact@v4
         with:
           name: focus

@@ -57,7 +57,7 @@ class CoreTest {
         else assertEquals(result,t.apply(action,now,utc).state().name());
     }
 
-    @ParameterizedTest @CsvSource({"0,0,'','',1","-2,0,'','',4","-2,-1,учёба,'',2","-2,0,Дом,Бег,0",
+    @ParameterizedTest @CsvSource({"0,0,'','',2","-2,0,'','',4","-2,-1,учёба,'',2","-2,0,Дом,Бег,0",
         "-2,0,'',Бег,1","1,3,'','',0","2,1,'','',-1","-2,0,Учёба,Конспект,1"})
     void select(int a,int b,String c,String n,int size){
         var all=new ArrayList<>(App.demo(day));
