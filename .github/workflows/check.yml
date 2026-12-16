@@ -1,0 +1,35 @@
+name: Focus
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Check public clone and KR1
+        run: |
+          git clone https://github.com/nikitahala/Architecture.git /tmp/architecture-check
+          cd /tmp/architecture-check
+          git log --graph --all --oneline -12
+          git diff --exit-code origin/test_branch origin/main -- KR1
+          javac -d out KR1/*.java
+          java -cp out Main | tee actual
+          diff -u <(echo 'Hello, World!') actual
+      - run: mvn -B -ntp clean package
+      - run: java -jar target/focus.jar --demo Учёба
+      - run: sh demo.sh
+        if: hashFiles('demo.sh') != ''
+      - uses: actions/upload-artifact@v4
+        with:
+          name: focus
+          path: |
+            target/focus.jar
+            target/surefire-reports/*.txt
