@@ -5,7 +5,6 @@ import java.util.List;
 import javax.swing.*;
 import java.nio.file.Files;
 
-// Runs against the packaged application with an empty, isolated user directory.
 public class DesktopCheck {
     static <T> List<T> find(Container root,Class<T> type){
         List<T> result=new ArrayList<>();
